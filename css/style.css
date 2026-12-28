@@ -43,3 +43,5 @@ input#amt{font-size:22px;font-weight:600}
 .del{border:0;background:none;color:var(--mute);font-size:18px;padding:6px}
 .empty{color:var(--mute);font-size:14px;padding:12px 0}
 .cats{margin-top:10px;font-size:13px;color:var(--mute)}
+
+.add.ghost{background:none;color:var(--acc);border:1px solid var(--line)}

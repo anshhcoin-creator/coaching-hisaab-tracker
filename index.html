@@ -7,8 +7,23 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="authwrap" style="display:none">
   <h1>📒 Coaching Hisaab</h1>
+  <div class="sec" style="margin-top:0">
+    <h2>Login karo</h2>
+    <p class="cats" style="margin:0 0 6px">Pehli baar ho to email aur password daal kar "Naya account banao" dabao. Phir yahi login har phone par chalega aur hisaab sync rahega.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="tumhara@email.com">
+    <label for="pass">Password</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Kam se kam 6 akshar">
+    <div class="err" id="autherr"></div>
+    <button class="add" id="login" type="button">Login</button>
+    <button class="add ghost" id="signup" type="button">Naya account banao</button>
+  </div>
+</div>
+<div id="app" style="display:none">
+<div class="wrap">
+  <div class="fh"><h1 style="margin:0">📒 Coaching Hisaab</h1><button class="del" id="logout" type="button" style="font-size:13px">Logout</button></div>
   <div class="hero" id="hero">
     <div class="rem-l">Bacha hua (Remaining)</div>
     <div class="rem" id="rem">₹0</div>
@@ -47,6 +62,8 @@
   <div class="sec" id="catsec"><h2>Kahan kitna kharch hua</h2><div id="cats"></div></div>
   <p class="cats" id="sync"></p>
 </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

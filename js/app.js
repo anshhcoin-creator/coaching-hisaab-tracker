@@ -55,14 +55,20 @@ function render(){
   });
 }
 
-/* storage: db when available, else this browser only */
+/* storage: Supabase (login ke baad har device par sync) */
+const SUPABASE_URL="https://ocbgicxlnitzptnafjxs.supabase.co";
+const SUPABASE_KEY="sb_publishable_PknAumGq7gQwNG8oRWr5MQ_cSoP0GBT";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function lsLoad(){try{return JSON.parse(localStorage.getItem("coachingTracker")||"[]")}catch(e){return[]}}
-function lsSave(){try{localStorage.setItem("coachingTracker",JSON.stringify(items))}catch(e){}}
 async function save(x){
-  items.push(x);lsSave();fillMonths();render();
+  const {error}=await db.from("entries").insert({id:x.id,type:x.type,amount:x.amount,category:x.category,note:x.note,date:x.date,ts:x.ts});
+  if(error){$("err").textContent="Save nahi hua: "+error.message;return}
+  items.push(x);fillMonths();render();
 }
 async function remove(id){
-  items=items.filter(x=>x.id!==id);lsSave();fillMonths();render();
+  const {error}=await db.from("entries").delete().eq("id",id);
+  if(error){$("err").textContent="Delete nahi hua: "+error.message;return}
+  items=items.filter(x=>x.id!==id);fillMonths();render();
 }
 $("add").onclick=async()=>{
   const amount=parseFloat($("amt").value);
@@ -74,7 +80,33 @@ $("add").onclick=async()=>{
   await save(x);
 };
 function setItems(a){items=a;fillMonths();render()}
+async function loadEntries(){
+  const {data,error}=await db.from("entries").select("id,type,amount,category,note,date,ts").order("ts",{ascending:false});
+  if(error){$("sync").textContent="Data load nahi hua: "+error.message;return}
+  let rows=data.map(r=>({...r,amount:+r.amount}));
+  const local=lsLoad().filter(l=>!rows.some(r=>r.id===l.id));
+  if(local.length){
+    const {error:e2}=await db.from("entries").insert(local.map(x=>({id:x.id,type:x.type,amount:x.amount,category:x.category,note:x.note||"",date:x.date,ts:x.ts})));
+    if(!e2){rows=rows.concat(local);localStorage.removeItem("coachingTracker")}
+  }
+  setItems(rows);
+  $("sync").textContent="Data Supabase me save hota hai — har device par sync rahega.";
+}
+function showApp(on){$("app").style.display=on?"":"none";$("authwrap").style.display=on?"none":""}
+async function authAction(signup){
+  const email=$("email").value.trim(),password=$("pass").value;
+  if(!email||password.length<6){$("autherr").textContent="Email aur kam se kam 6 akshar ka password daalo.";return}
+  $("autherr").textContent="Ruko...";
+  const {data,error}=signup?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
+  if(error){$("autherr").textContent=error.message;return}
+  if(signup&&!data.session){$("autherr").textContent="Account ban gaya. Ab Login dabao.";return}
+  $("autherr").textContent="";showApp(true);loadEntries();
+}
+$("login").onclick=()=>authAction(false);
+$("signup").onclick=()=>authAction(true);
+$("logout").onclick=async()=>{await db.auth.signOut();setItems([]);showApp(false)};
 async function boot(){
-  setItems(lsLoad());$("sync").textContent="Data isi browser/phone me save hota hai (localStorage).";
+  const {data}=await db.auth.getSession();
+  if(data.session){showApp(true);loadEntries()}else{showApp(false)}
 }
 boot();
