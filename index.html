@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching Hisaab Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>📒 Coaching Hisaab</h1>
+  <div class="hero" id="hero">
+    <div class="rem-l">Bacha hua (Remaining)</div>
+    <div class="rem" id="rem">₹0</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="pct" id="pct">Abhi koi entry nahi</div>
+    <div class="two">
+      <div class="mini in"><small>Coaching se mila</small><b id="tin">₹0</b></div>
+      <div class="mini out"><small>Kul kharch</small><b id="tout">₹0</b></div>
+    </div>
+  </div>
+</div>
+<div class="wrap" style="padding-top:0">
+  <div class="sec">
+    <h2>Nayi entry</h2>
+    <div class="seg">
+      <button type="button" id="b-out" class="on out">Kharch ↑</button>
+      <button type="button" id="b-in" class="in">Mila ↓</button>
+    </div>
+    <label for="amt">Amount (₹)</label>
+    <input id="amt" type="number" inputmode="decimal" min="0" placeholder="0">
+    <div class="row2">
+      <div><label for="cat">Category</label><select id="cat"></select></div>
+      <div><label for="dt">Date</label><input id="dt" type="date"></div>
+    </div>
+    <label for="note">Note (optional)</label>
+    <input id="note" type="text" maxlength="80" placeholder="e.g. December ka kiraya">
+    <div class="err" id="err"></div>
+    <button class="add" id="add" type="button">Add karo</button>
+  </div>
+</div>
+<div class="wrap" style="padding-top:0">
+  <div class="sec">
+    <div class="fh"><h2 style="margin:0">Hisaab ki list</h2><select id="mon" aria-label="Mahina"></select></div>
+    <div id="list"></div>
+  </div>
+  <div class="sec" id="catsec"><h2>Kahan kitna kharch hua</h2><div id="cats"></div></div>
+  <p class="cats" id="sync"></p>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
