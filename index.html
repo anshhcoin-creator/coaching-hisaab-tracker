@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="wrap" id="authwrap" style="display:none">
-  <h1>📒 Coaching Hisaab</h1>
+  <div class="fh"><h1 style="margin:0">📒 Hisaab</h1><button class="del" id="logout" type="button" style="font-size:13px">Logout</button></div>
   <div class="sec" style="margin-top:0">
     <h2>Login karo</h2>
     <p class="cats" style="margin:0 0 6px">Pehli baar ho to email aur password daal kar "Naya account banao" dabao. Phir yahi login har phone par chalega aur hisaab sync rahega.</p>
@@ -23,27 +23,32 @@
 </div>
 <div id="app" style="display:none">
 <div class="wrap">
-  <div class="fh"><h1 style="margin:0">📒 Coaching Hisaab</h1><button class="del" id="logout" type="button" style="font-size:13px">Logout</button></div>
-  <div class="hero" id="hero">
-    <div class="rem-l">Bacha hua (Remaining)</div>
+  <div class="fh"><h1 style="margin:0">📒 Hisaab</h1><button class="del" id="logout" type="button" style="font-size:13px">Logout</button></div>
+  <div class="tabs" id="tabs"></div>
+
+  <div class="hero">
+    <div class="rem-l" id="rem-l">Bacha hua (Remaining)</div>
     <div class="rem" id="rem">₹0</div>
     <div class="bar"><i id="bar"></i></div>
     <div class="pct" id="pct">Abhi koi entry nahi</div>
     <div class="two">
-      <div class="mini in"><small>Coaching se mila</small><b id="tin">₹0</b></div>
+      <div class="mini in"><small id="l-in">Mila</small><b id="tin">₹0</b></div>
       <div class="mini out"><small>Kul kharch</small><b id="tout">₹0</b></div>
     </div>
   </div>
-</div>
-<div class="wrap" style="padding-top:0">
+
+  <div class="accs" id="accs"></div>
+
   <div class="sec">
     <h2>Nayi entry</h2>
     <div class="seg">
       <button type="button" id="b-out" class="on out">Kharch ↑</button>
       <button type="button" id="b-in" class="in">Mila ↓</button>
     </div>
-    <label for="amt">Amount (₹)</label>
-    <input id="amt" type="number" inputmode="decimal" min="0" placeholder="0">
+    <div class="row2">
+      <div><label for="fa">Khata</label><select id="fa"></select></div>
+      <div><label for="amt">Amount (₹)</label><input id="amt" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+    </div>
     <div class="row2">
       <div><label for="cat">Category</label><select id="cat"></select></div>
       <div><label for="dt">Date</label><input id="dt" type="date"></div>
@@ -53,13 +58,23 @@
     <div class="err" id="err"></div>
     <button class="add" id="add" type="button">Add karo</button>
   </div>
-</div>
-<div class="wrap" style="padding-top:0">
+
+  <div class="sec">
+    <h2>Mahine-wise: Mila vs Kharch</h2>
+    <div class="leg"><span><i style="background:var(--in)"></i>Mila</span><span><i style="background:var(--out)"></i>Kharch</span></div>
+    <div class="chart" id="ch-month"></div>
+  </div>
+  <div class="sec" id="sec-acc">
+    <h2>Khata-wise: Mila vs Kharch</h2>
+    <div class="leg"><span><i style="background:var(--in)"></i>Mila</span><span><i style="background:var(--out)"></i>Kharch</span></div>
+    <div class="chart" id="ch-acc"></div>
+  </div>
+  <div class="sec" id="catsec"><h2>Kahan kitna kharch hua</h2><div id="cats"></div></div>
+
   <div class="sec">
     <div class="fh"><h2 style="margin:0">Hisaab ki list</h2><select id="mon" aria-label="Mahina"></select></div>
     <div id="list"></div>
   </div>
-  <div class="sec" id="catsec"><h2>Kahan kitna kharch hua</h2><div id="cats"></div></div>
   <p class="cats" id="sync"></p>
 </div>
 </div>
